@@ -1,6 +1,12 @@
 import type { Metadata } from "next";
 import "./globals.css";
 
+import "@fortawesome/fontawesome-svg-core/styles.css";
+import { config } from "@fortawesome/fontawesome-svg-core";
+config.autoAddCss = false;
+
+import Header from "@/app/_components/Header";
+
 export const metadata: Metadata = {
   title: "NextBlogApp",
   description: "Built to learn Next.js and modern web development.",
@@ -15,9 +21,7 @@ const RootLayout: React.FC<Props> = (props) => {
   return (
     <html lang="ja">
       <body>
-        <header>
-          <div className="bg-slate-800 py-2 font-bold text-white">Header</div>
-        </header>
+        <Header />
         <div>{children}</div>
       </body>
     </html>
