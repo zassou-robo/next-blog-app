@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { posts } from "@/app/_lib/posts";
+import { prisma } from "@/app/_lib/prisma";
 
 type Props = {
   params: Promise<{ id: string }>;
@@ -8,11 +8,23 @@ type Props = {
 
 const Page: React.FC<Props> = async ({ params }) => {
   const { id } = await params;
-  const category = decodeURIComponent(id);
+  const categoryName = decodeURIComponent(id);
 
-  const categoryPosts = posts.filter((post) => post.category === category);
+  // カテゴリと関連する記事を取得
+  const category = await prisma.category.findUnique({
+    where: {
+      name: categoryName,
+    },
+    include: {
+      posts: {
+        include: {
+          post: true,
+        },
+      },
+    },
+  });
 
-  if (categoryPosts.length === 0) {
+  if (!category || category.posts.length === 0) {
     notFound();
   }
 
@@ -22,18 +34,20 @@ const Page: React.FC<Props> = async ({ params }) => {
         ← カテゴリ一覧に戻る
       </Link>
 
-      <h1 className="text-3xl font-bold">{category}</h1>
+      <h1 className="text-3xl font-bold">{category.name}</h1>
 
       <div className="grid gap-4">
-        {categoryPosts.map((post) => (
+        {category.posts.map(({ post }) => (
           <Link
             key={post.id}
             href={`/posts/${post.id}`}
             className="rounded-xl border p-5 transition hover:bg-slate-50"
           >
             <h2 className="text-xl font-bold">{post.title}</h2>
-            <p className="mt-2 text-sm text-slate-500">{post.date}</p>
-            <p className="mt-3 text-slate-600">{post.description}</p>
+
+            <p className="mt-2 text-sm text-slate-500">
+              {post.createdAt.toLocaleDateString("ja-JP")}
+            </p>
           </Link>
         ))}
       </div>
