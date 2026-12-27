@@ -22,6 +22,7 @@ const Header: React.FC = () => {
 
         <nav className="flex gap-5 text-sm">
           <Link href="/">Home</Link>
+          <Link href="/categories">Categories</Link>
           <Link href="/about">About</Link>
           <Link href="/admin/posts">Admin</Link>
         </nav>
