@@ -19,14 +19,26 @@ export async function updateCategory(formData: FormData) {
 
   // カテゴリを更新
   await prisma.category.update({
-    where: {
-      id,
-    },
+    where: { id },
     data: {
       name: name.trim(),
     },
   });
 
-  // 更新後、カテゴリ一覧へ戻る
+  redirect("/admin/categories");
+}
+
+export async function deleteCategory(formData: FormData) {
+  const id = Number(formData.get("id"));
+
+  if (!Number.isInteger(id) || id <= 0) {
+    return;
+  }
+
+  // カテゴリを削除
+  await prisma.category.delete({
+    where: { id },
+  });
+
   redirect("/admin/categories");
 }

@@ -2,6 +2,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { prisma } from "@/app/_lib/prisma";
 import { updateCategory } from "./actions";
+import DeleteCategoryForm from "./DeleteCategoryForm";
 
 type Props = {
   params: Promise<{
@@ -75,6 +76,7 @@ const Page: React.FC<Props> = async ({ params }) => {
           </button>
         </div>
       </form>
+      <DeleteCategoryForm categoryId={category.id} />
     </main>
   );
 };
