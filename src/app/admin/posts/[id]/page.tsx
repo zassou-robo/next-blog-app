@@ -43,90 +43,143 @@ const Page: React.FC<Props> = async ({ params }) => {
   const selectedCategoryIds = post.categories.map((item) => item.categoryId);
 
   return (
-    <main className="max-w-2xl space-y-6">
-      <Link
-        href="/admin/posts"
-        className="text-sm text-blue-600 hover:underline"
-      >
-        ← 記事一覧に戻る
-      </Link>
-
-      <h1 className="text-3xl font-bold">記事編集</h1>
-
-      {/* 編集フォーム */}
-      <form
-        action={updatePost}
-        className="space-y-5 rounded-xl border border-slate-200 p-6"
-      >
-        <input type="hidden" name="id" value={post.id} />
-
-        <div>
-          <label htmlFor="title" className="mb-2 block font-semibold">
-            記事タイトル
-          </label>
-
-          <input
-            type="text"
-            id="title"
-            name="title"
-            defaultValue={post.title}
-            required
-            className="w-full rounded-lg border border-slate-300 px-4 py-2"
-          />
-        </div>
-
-        <div>
-          <label htmlFor="content" className="mb-2 block font-semibold">
-            記事本文
-          </label>
-
-          <textarea
-            id="content"
-            name="content"
-            defaultValue={post.content}
-            required
-            rows={10}
-            className="w-full rounded-lg border border-slate-300 px-4 py-2"
-          />
-        </div>
-
-        <div>
-          <p className="mb-2 font-semibold">カテゴリ</p>
-
-          <div className="space-y-2 rounded-lg border border-slate-200 p-4">
-            {categories.map((category) => (
-              <label key={category.id} className="flex items-center gap-2">
-                <input
-                  type="checkbox"
-                  name="categories"
-                  value={category.id}
-                  defaultChecked={selectedCategoryIds.includes(category.id)}
-                  className="h-4 w-4"
-                />
-                {category.name}
-              </label>
-            ))}
-          </div>
-        </div>
-
-        <div className="flex justify-end gap-3">
+    <main className="relative left-1/2 -mt-6 min-h-[calc(100vh-76px)] w-screen -translate-x-1/2 bg-[#111111] px-6 py-12 text-white">
+      <div className="mx-auto max-w-3xl">
+        {/* ヘッダー */}
+        <section className="mb-10">
           <Link
             href="/admin/posts"
-            className="rounded-lg border border-slate-300 px-4 py-2 hover:bg-slate-50"
+            className="text-sm font-bold text-gray-400 transition hover:text-[#e60012]"
           >
-            キャンセル
+            ← BACK TO ARTICLE LIST
           </Link>
 
-          <button
-            type="submit"
-            className="rounded-lg bg-blue-600 px-5 py-2 font-semibold text-white hover:bg-blue-700"
-          >
-            保存する
-          </button>
-        </div>
-      </form>
+          <p className="mt-8 mb-3 text-xs font-bold tracking-[0.3em] text-[#e60012]">
+            OPERATION / 01
+          </p>
 
-      <DeletePostForm postId={post.id} />
+          <h1 className="text-4xl font-black italic md:text-5xl">
+            EDIT POST<span className="text-[#e60012]">.</span>
+          </h1>
+
+          <p className="mt-3 text-sm text-gray-400">
+            記事の内容やカテゴリを編集します。
+          </p>
+        </section>
+
+        {/* 編集フォーム */}
+        <form
+          action={updatePost}
+          className="space-y-6 border border-gray-700 bg-[#1b1b1b] p-6 md:p-8"
+        >
+          <input type="hidden" name="id" value={post.id} />
+
+          <div>
+            <label
+              htmlFor="title"
+              className="mb-2 block text-sm font-bold text-gray-200"
+            >
+              ARTICLE TITLE
+            </label>
+
+            <input
+              type="text"
+              id="title"
+              name="title"
+              defaultValue={post.title}
+              required
+              className="w-full border border-gray-700 bg-[#242424] px-4 py-3 text-white transition outline-none placeholder:text-gray-600 focus:border-[#e60012]"
+            />
+          </div>
+
+          <div>
+            <label
+              htmlFor="content"
+              className="mb-2 block text-sm font-bold text-gray-200"
+            >
+              ARTICLE CONTENT
+            </label>
+
+            <textarea
+              id="content"
+              name="content"
+              defaultValue={post.content}
+              required
+              rows={12}
+              className="w-full resize-y border border-gray-700 bg-[#242424] px-4 py-3 text-white transition outline-none placeholder:text-gray-600 focus:border-[#e60012]"
+            />
+          </div>
+
+          <div>
+            <p className="mb-3 text-sm font-bold text-gray-200">
+              SELECT CATEGORIES
+            </p>
+
+            <div className="space-y-3 border border-gray-700 bg-[#242424] p-4">
+              {categories.map((category) => (
+                <label
+                  key={category.id}
+                  className="flex cursor-pointer items-center gap-3 text-sm text-gray-300 transition hover:text-white"
+                >
+                  <input
+                    type="checkbox"
+                    name="categories"
+                    value={category.id}
+                    defaultChecked={selectedCategoryIds.includes(category.id)}
+                    className="h-4 w-4 accent-[#e60012]"
+                  />
+                  {category.name}
+                </label>
+              ))}
+
+              {categories.length === 0 && (
+                <p className="text-sm text-gray-500">
+                  登録されているカテゴリがありません。
+                </p>
+              )}
+            </div>
+          </div>
+
+          {/* ボタン */}
+          <div className="flex flex-wrap justify-end gap-3 border-t border-gray-700 pt-6">
+            <Link
+              href="/admin/posts"
+              className="border border-gray-600 px-5 py-3 text-sm font-bold text-gray-300 transition hover:bg-[#333333]"
+            >
+              キャンセル
+            </Link>
+
+            <button
+              type="submit"
+              className="bg-[#e60012] px-6 py-3 text-sm font-black text-white transition hover:bg-[#b8000e]"
+            >
+              SAVE CHANGES →
+            </button>
+          </div>
+        </form>
+
+        {/* 削除 */}
+        <section className="mt-8 border border-red-900/50 bg-[#1b1b1b] p-6">
+          <p className="mb-4 text-xs font-bold tracking-widest text-red-400">
+            DANGER ZONE
+          </p>
+
+          <p className="mb-4 text-sm text-gray-400">
+            この記事を削除します。削除後は元に戻せません。
+          </p>
+
+          <DeletePostForm postId={post.id} />
+        </section>
+
+        <div className="mt-8 border-t border-gray-800 pt-6">
+          <Link
+            href="/admin"
+            className="text-sm font-bold text-gray-400 transition hover:text-[#e60012]"
+          >
+            ← BACK TO COMMAND CENTER
+          </Link>
+        </div>
+      </div>
     </main>
   );
 };

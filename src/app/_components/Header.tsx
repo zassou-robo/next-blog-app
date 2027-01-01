@@ -1,30 +1,21 @@
-"use client";
-
-import { cn } from "cn";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faFish } from "@fortawesome/free-solid-svg-icons";
 import Link from "next/link";
 
 const Header: React.FC = () => {
   return (
-    <header className="bg-slate-800 py-3">
-      <div
-        className={cn(
-          "mx-4 max-w-4xl md:mx-auto",
-          "flex items-center justify-between",
-          "font-bold text-white",
-        )}
-      >
-        <Link href="/" className="text-xl">
-          <FontAwesomeIcon icon={faFish} className="mr-2" />
-          My Blog
+    <header className="site-header">
+      <div className="header-inner">
+        <Link href="/" className="site-logo">
+          <FontAwesomeIcon icon={faFish} className="logo-icon" />
+          <span>MY BLOG</span>
         </Link>
 
-        <nav className="flex gap-5 text-sm">
-          <Link href="/">Home</Link>
-          <Link href="/categories">Categories</Link>
-          <Link href="/about">About</Link>
-          <Link href="/admin">Admin</Link>
+        <nav className="site-nav">
+          <Link href="/">HOME</Link>
+          <Link href="/categories">CATEGORY</Link>
+          <Link href="/about">ABOUT</Link>
+          <Link href="/admin">ADMIN</Link>
         </nav>
       </div>
     </header>

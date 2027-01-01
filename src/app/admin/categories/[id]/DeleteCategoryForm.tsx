@@ -8,21 +8,19 @@ type Props = {
 
 const DeleteCategoryForm: React.FC<Props> = ({ categoryId }) => {
   return (
-    <form
-      action={deleteCategory}
-      onSubmit={(event) => {
-        if (!window.confirm("このカテゴリを削除してもよろしいですか？")) {
-          event.preventDefault();
-        }
-      }}
-    >
+    <form action={deleteCategory}>
       <input type="hidden" name="id" value={categoryId} />
 
       <button
         type="submit"
-        className="rounded-lg bg-red-600 px-4 py-2 font-semibold text-white hover:bg-red-700"
+        onClick={(event) => {
+          if (!window.confirm("このカテゴリを削除してもよろしいですか？")) {
+            event.preventDefault();
+          }
+        }}
+        className="border border-red-700 bg-red-950/40 px-5 py-3 text-sm font-bold text-red-400 transition hover:bg-[#e60012] hover:text-white"
       >
-        カテゴリを削除
+        DELETE CATEGORY →
       </button>
     </form>
   );

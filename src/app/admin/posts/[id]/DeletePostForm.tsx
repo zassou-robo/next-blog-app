@@ -8,21 +8,19 @@ type Props = {
 
 const DeletePostForm: React.FC<Props> = ({ postId }) => {
   return (
-    <form
-      action={deletePost}
-      onSubmit={(event) => {
-        if (!window.confirm("この記事を削除してもよろしいですか？")) {
-          event.preventDefault();
-        }
-      }}
-    >
+    <form action={deletePost}>
       <input type="hidden" name="id" value={postId} />
 
       <button
         type="submit"
-        className="rounded-lg bg-red-600 px-4 py-2 font-semibold text-white hover:bg-red-700"
+        onClick={(event) => {
+          if (!window.confirm("この記事を削除してもよろしいですか？")) {
+            event.preventDefault();
+          }
+        }}
+        className="border border-red-700 bg-red-950/40 px-5 py-3 text-sm font-bold text-red-400 transition hover:bg-[#e60012] hover:text-white"
       >
-        削除する
+        DELETE POST →
       </button>
     </form>
   );
