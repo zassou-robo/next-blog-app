@@ -24,7 +24,7 @@ const Header: React.FC = () => {
           <Link href="/">Home</Link>
           <Link href="/categories">Categories</Link>
           <Link href="/about">About</Link>
-          <Link href="/admin/posts">Admin</Link>
+          <Link href="/admin">Admin</Link>
         </nav>
       </div>
     </header>
