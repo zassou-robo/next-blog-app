@@ -37,7 +37,6 @@ const Page: React.FC<Props> = async ({ params }) => {
   return (
     <main className="space-y-8 pb-16">
       {/* 戻るボタン */}
-
       <Link
         href="/"
         className="inline-block -skew-x-6 bg-black px-5 py-3 text-sm font-black text-white transition hover:bg-[#e60012]"
@@ -46,7 +45,6 @@ const Page: React.FC<Props> = async ({ params }) => {
       </Link>
 
       {/* 記事タイトル */}
-
       <header className="relative isolate overflow-hidden bg-[#e60012] px-7 py-12 text-white md:px-12 md:py-16">
         <div className="absolute -top-12 -right-12 -z-10 h-64 w-64 rotate-12 bg-black" />
 
@@ -76,8 +74,24 @@ const Page: React.FC<Props> = async ({ params }) => {
         <div className="absolute bottom-0 left-0 h-2 w-full bg-black" />
       </header>
 
-      {/* 記事本文 */}
+      {/* 記事メイン画像 */}
+      {post.imageUrl && (
+        <div className="relative overflow-hidden border-2 border-black bg-black shadow-[7px_7px_0px_#111]">
+          <div className="absolute top-0 left-0 z-10 bg-[#e60012] px-5 py-2 text-xs font-black tracking-widest text-white">
+            ARTICLE VISUAL
+          </div>
 
+          <div className="aspect-video">
+            <img
+              src={post.imageUrl}
+              alt={post.title}
+              className="h-full w-full object-cover"
+            />
+          </div>
+        </div>
+      )}
+
+      {/* 記事本文 */}
       <article className="relative border-2 border-black bg-white shadow-[7px_7px_0px_#111]">
         <div className="flex items-center justify-between bg-black px-5 py-3 text-white">
           <span className="text-xs font-black tracking-widest">
@@ -103,7 +117,6 @@ const Page: React.FC<Props> = async ({ params }) => {
       </article>
 
       {/* 記事一覧への導線 */}
-
       <section className="relative overflow-hidden bg-black px-7 py-10 text-white md:px-12">
         <div className="absolute -top-8 -right-8 h-36 w-36 rotate-12 bg-[#e60012]" />
 

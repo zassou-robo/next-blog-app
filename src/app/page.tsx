@@ -17,13 +17,9 @@ const Page: React.FC = async () => {
 
   return (
     <main className="space-y-14 pb-16">
-      {/* ========================================
-          メインビジュアル
-      ======================================== */}
-
+      {/* メインビジュアル */}
       <section className="relative isolate overflow-hidden bg-[#e60012] px-7 py-16 text-white shadow-xl md:px-12 md:py-24">
         <div className="absolute -top-10 -right-12 -z-10 h-64 w-64 rotate-12 bg-black md:h-80 md:w-80" />
-
         <div className="absolute bottom-0 left-0 -z-10 h-5 w-full bg-black" />
 
         <p className="mb-5 text-sm font-black tracking-[0.35em]">
@@ -62,10 +58,7 @@ const Page: React.FC = async () => {
         </p>
       </section>
 
-      {/* ========================================
-          最新記事
-      ======================================== */}
-
+      {/* 最新記事 */}
       <section id="latest-posts">
         <div className="mb-8 flex items-end justify-between border-b-4 border-black pb-3">
           <div>
@@ -95,7 +88,6 @@ const Page: React.FC = async () => {
                 className="group relative block overflow-hidden border-2 border-black bg-white shadow-[5px_5px_0px_#111] transition duration-200 hover:translate-x-1 hover:-translate-y-1 hover:shadow-[2px_2px_0px_#e60012]"
               >
                 {/* 記事番号 */}
-
                 <div className="flex items-center justify-between bg-black px-5 py-3 text-white">
                   <span className="text-xs font-black tracking-widest">
                     ARTICLE NO. {String(index + 1).padStart(2, "0")}
@@ -106,9 +98,19 @@ const Page: React.FC = async () => {
                   </span>
                 </div>
 
+                {/* 記事画像 */}
+                {post.imageUrl && (
+                  <div className="aspect-video overflow-hidden border-b-2 border-black bg-gray-200">
+                    <img
+                      src={post.imageUrl}
+                      alt={post.title}
+                      className="h-full w-full object-cover transition duration-300 group-hover:scale-105"
+                    />
+                  </div>
+                )}
+
                 <div className="p-6">
                   {/* カテゴリ */}
-
                   <div className="mb-5 flex flex-wrap gap-2">
                     {post.categories.map(({ category }) => (
                       <span
@@ -121,13 +123,11 @@ const Page: React.FC = async () => {
                   </div>
 
                   {/* タイトル */}
-
                   <h3 className="min-h-16 text-2xl leading-tight font-black transition group-hover:text-[#e60012]">
                     {post.title}
                   </h3>
 
                   {/* 日付 */}
-
                   <div className="mt-8 flex items-center justify-between border-t-2 border-gray-200 pt-4">
                     <span className="text-xs font-bold tracking-wider text-gray-500">
                       {post.createdAt.toLocaleDateString("ja-JP")}
@@ -144,10 +144,7 @@ const Page: React.FC = async () => {
         )}
       </section>
 
-      {/* ========================================
-          フッター風メッセージ
-      ======================================== */}
-
+      {/* フッター風メッセージ */}
       <section className="relative overflow-hidden bg-black px-7 py-12 text-white md:px-12">
         <div className="absolute -top-10 -right-10 h-40 w-40 rotate-12 bg-[#e60012]" />
 

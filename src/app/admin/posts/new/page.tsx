@@ -12,7 +12,6 @@ const Page: React.FC = async () => {
   return (
     <main className="relative left-1/2 -mt-6 min-h-[calc(100vh-76px)] w-screen -translate-x-1/2 bg-[#111111] px-6 py-12 text-white">
       <div className="mx-auto max-w-3xl">
-        {/* ヘッダー */}
         <section className="mb-10">
           <Link
             href="/admin/posts"
@@ -32,7 +31,6 @@ const Page: React.FC = async () => {
           <p className="mt-3 text-sm text-gray-400">新しい記事を作成します。</p>
         </section>
 
-        {/* 新規作成フォーム */}
         <form
           action={createPost}
           className="space-y-6 border border-gray-700 bg-[#1b1b1b] p-6 md:p-8"
@@ -73,6 +71,28 @@ const Page: React.FC = async () => {
             />
           </div>
 
+          {/* 画像選択 */}
+          <div>
+            <label
+              htmlFor="image"
+              className="mb-2 block text-sm font-bold text-gray-200"
+            >
+              ARTICLE IMAGE
+            </label>
+
+            <input
+              type="file"
+              id="image"
+              name="image"
+              accept="image/jpeg,image/png,image/webp"
+              className="w-full border border-gray-700 bg-[#242424] px-4 py-3 text-sm text-gray-300 file:mr-4 file:border-0 file:bg-[#e60012] file:px-4 file:py-2 file:font-bold file:text-white hover:file:bg-[#b8000e]"
+            />
+
+            <p className="mt-2 text-xs text-gray-500">
+              JPEG・PNG・WebP形式、5MB以下。画像は任意です。
+            </p>
+          </div>
+
           <div>
             <p className="mb-3 text-sm font-bold text-gray-200">
               SELECT CATEGORIES
@@ -103,7 +123,6 @@ const Page: React.FC = async () => {
             </div>
           </div>
 
-          {/* ボタン */}
           <div className="flex flex-wrap justify-end gap-3 border-t border-gray-700 pt-6">
             <Link
               href="/admin/posts"
